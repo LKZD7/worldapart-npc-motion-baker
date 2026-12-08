@@ -1,90 +1,98 @@
 @echo off
-chcp 65001 >nul
-title ä¸é—®å‡¡å°˜Â·è§†é¢‘åˆ†æ®µç”Ÿæˆå·¥å…·
+setlocal enabledelayedexpansion
+title ²»ÎÊ·²³¾¡¤ÊÓÆµ·Ö¶ÎÉú³É¹¤¾ß
+
+:menu
+cls
 echo ======================================
-echo       æ¨¡å¼é€‰æ‹©
+echo       Ä£Ê½Ñ¡Ôñ
 echo ======================================
-echo 1 = æ—§æ¨¡å¼ï¼š4æ®µè§†é¢‘å¤„ç† (proc.pyï¼Œè¯»å–v1.mp4 v2.mp4 v3.mp4 v4.mp4)
-echo 2 = æ–°æ¨¡å¼ï¼šå•ä¸ªè§†é¢‘é¦–å°¾åŠ é™å¸§ (proc_single.pyï¼Œæ”¯æŒmp4/mov/mkv/avi/webmç­‰)
+echo 0 = ÍË³ö³ÌĞò
+echo 1 = ¾ÉÄ£Ê½£º4¶ÎÊÓÆµ´¦Àí (proc.py£¬¶ÁÈ¡v1.mp4 v2.mp4 v3.mp4 v4.mp4)
+echo 2 = ĞÂÄ£Ê½£ºµ¥¸öÊÓÆµÊ×Î²¼Ó¾²Ö¡ (proc_single.py£¬Ö§³Ömp4/mov/mkv/avi/webmµÈ)
 echo.
-set /p mode=è¯·è¾“å…¥æ¨¡å¼ç¼–å·[1/2]: 
+set /p mode=ÇëÊäÈëÄ£Ê½±àºÅ[0/1/2]: 
 
-if "%mode%"=="1" goto mode_old
-if "%mode%"=="2" goto mode_single
-
-echo è¾“å…¥æ— æ•ˆï¼Œè¯·è¾“å…¥1æˆ–è€…2ï¼
+if "!mode!"=="0" goto exit_app
+if "!mode!"=="1" goto mode_old
+if "!mode!"=="2" goto mode_single
+echo ÊäÈëÎŞĞ§£¬ÇëÊäÈë0¡¢1»òÕß2£¡
 pause
-exit /b 1
+goto menu
 
 :mode_old
 echo.
-echo ----------æ—§4è§†é¢‘æ¨¡å¼----------
-set /p space_id=è¯·è¾“å…¥5ä½SpaceID(ä¾‹:15011): 
-set /p npc_id=è¯·è¾“å…¥6ä½NpcID(ä¾‹:150101): 
-if "%space_id%"=="" (
-    echo é”™è¯¯ï¼šSpaceIDä¸èƒ½ä¸ºç©ºï¼
+echo ----------¾É4ÊÓÆµÄ£Ê½----------
+set /p space_id=ÇëÊäÈë5Î»SpaceID(Àı:15011): 
+set /p npc_id=ÇëÊäÈë6Î»NpcID(Àı:150101): 
+if "!space_id!"=="" (
+    echo ´íÎó£ºSpaceID²»ÄÜÎª¿Õ£¡
     pause
-    exit /b 1
+    goto menu
 )
-if "%npc_id%"=="" (
-    echo é”™è¯¯ï¼šNpcIDä¸èƒ½ä¸ºç©ºï¼
+if "!npc_id!"=="" (
+    echo ´íÎó£ºNpcID²»ÄÜÎª¿Õ£¡
     pause
-    exit /b 1
+    goto menu
 )
 echo.
-echo SpaceID=%space_id%
-echo NpcID=%npc_id%
+echo SpaceID=!space_id!
+echo NpcID=!npc_id!
 echo --------------------------------------
-.\python-3.15.2-embed-win32\python proc.py %space_id% %npc_id%
+.\python-3.15.2-embed-win32\python proc.py !space_id! !npc_id!
 goto finish
 
 :mode_single
 echo.
-echo ----------å•è§†é¢‘æ¨¡å¼ï¼ˆé¦–å°¾å„1ç§’é™å¸§+å¯¼å‡º1536kbps wavï¼‰----------
-echo æ”¯æŒæ ¼å¼ï¼šmp4 mov mkv avi webm ç­‰ffmpegå¯è¯»å–çš„è§†é¢‘
-echo æç¤ºï¼šå¯ä»¥ç›´æ¥æŠŠè§†é¢‘æ–‡ä»¶æ‹–æ‹½åˆ°æ­¤çª—å£è‡ªåŠ¨å¡«å…¥å®Œæ•´è·¯å¾„
+echo ----------µ¥ÊÓÆµÄ£Ê½£¨Ê×Î²¸÷1Ãë¾²Ö¡+µ¼³ö1536kbps wav£©----------
+echo Ö§³Ö¸ñÊ½£ºmp4 mov mkv avi webm µÈffmpeg¿É¶ÁÈ¡µÄÊÓÆµ
+echo ÌáÊ¾£º¿ÉÒÔÖ±½Ó°ÑÊÓÆµÎÄ¼şÍÏ×§µ½´Ë´°¿Ú×Ô¶¯ÌîÈëÍêÕûÂ·¾¶
 echo.
-set /p video_path=è¯·è¾“å…¥è§†é¢‘æ–‡ä»¶è·¯å¾„: 
-
-if "%video_path%"=="" (
-    echo é”™è¯¯ï¼šè§†é¢‘è·¯å¾„ä¸èƒ½ä¸ºç©ºï¼
+set "video_path="
+set /p video_path=ÇëÊäÈëÊÓÆµÎÄ¼şÂ·¾¶: 
+:: ÒÆ³ı±äÁ¿ÀïÃæËùÓĞË«ÒıºÅ£¬½â¾öÍÏ×§×Ô´øÒıºÅÎÊÌâ
+set "video_path=!video_path:"=!"
+if "!video_path!"=="" (
+    echo ´íÎó£ºÊÓÆµÂ·¾¶²»ÄÜÎª¿Õ£¡
     pause
-    exit /b 1
+    goto menu
 )
-:: åªæ ¡éªŒæ–‡ä»¶æ˜¯å¦å­˜åœ¨ï¼Œä¸æ ¡éªŒåç¼€
-if not exist "%video_path%" (
-    echo é”™è¯¯ï¼šæ‰¾ä¸åˆ°æ–‡ä»¶ï¼š%video_path%
+if not exist "!video_path!" (
+    echo ´íÎó£ºÕÒ²»µ½ÎÄ¼ş£º!video_path!
     pause
-    exit /b 1
+    goto menu
 )
-
-set /p space_id=è¯·è¾“å…¥5ä½SpaceID(ä¾‹:15011): 
-set /p npc_id=è¯·è¾“å…¥6ä½NpcID(ä¾‹:150101): 
-
-if "%space_id%"=="" (
-    echo é”™è¯¯ï¼šSpaceIDä¸èƒ½ä¸ºç©ºï¼
+set /p space_id=ÇëÊäÈë5Î»SpaceID(Àı:15011): 
+set /p npc_id=ÇëÊäÈë6Î»NpcID(Àı:150101): 
+if "!space_id!"=="" (
+    echo ´íÎó£ºSpaceID²»ÄÜÎª¿Õ£¡
     pause
-    exit /b 1
+    goto menu
 )
-if "%npc_id%"=="" (
-    echo é”™è¯¯ï¼šNpcIDä¸èƒ½ä¸ºç©ºï¼
+if "!npc_id!"=="" (
+    echo ´íÎó£ºNpcID²»ÄÜÎª¿Õ£¡
     pause
-    exit /b 1
+    goto menu
 )
-
 echo.
-echo SpaceID=%space_id%
-echo NpcID=%npc_id%
-echo æºè§†é¢‘: %video_path%
+echo SpaceID=!space_id!
+echo NpcID=!npc_id!
+echo Ô´ÊÓÆµ: !video_path!
 echo --------------------------------------
-.\python-3.15.2-embed-win32\python proc_single.py %space_id% %npc_id% "%video_path%"
+.\python-3.15.2-embed-win32\python proc_single.py !space_id! !npc_id! "!video_path!"
 goto finish
 
 :finish
 echo.
-echo åˆ é™¤ä¸´æ—¶æ–‡ä»¶å¤¹tmp_frames
+echo É¾³ıÁÙÊ±ÎÄ¼ş¼Ğtmp_frames
 rd /s /q tmp_frames 2>nul
 echo ======================================
-echo è„šæœ¬æ‰§è¡Œå®Œæˆ
+echo       ±¾ÂÖ´¦ÀíÍê³É£¬°´ÈÎÒâ¼ü·µ»Ø²Ëµ¥
 echo ======================================
-pause
+pause >nul
+goto menu
+
+:exit_app
+echo ÕıÔÚÍË³ö³ÌĞò...
+endlocal
+exit /b 0
